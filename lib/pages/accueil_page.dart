@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'menu_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -14,14 +16,14 @@ class AccueilPage extends StatelessWidget {
       ),
       body: Center(
         child: SingleChildScrollView(
-          child: Container(
-            constraints: const BoxConstraints(maxWidth: 600),
+          child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(
                   Icons.local_pizza,
-                  size: 90,
+                  size: 80,
                   color: Colors.orange,
                 ),
                 const SizedBox(height: 20),
@@ -31,26 +33,44 @@ class AccueilPage extends StatelessWidget {
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                   ),
-                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
                 const Text(
                   'Des pizzas fraîches, près de chez vous !',
-                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey,
+                  ),
                 ),
                 const SizedBox(height: 30),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  crossAxisSpacing: 15,
-                  mainAxisSpacing: 15,
-                  children: [
-                    categorie('Menu', Icons.local_pizza),
-                    categorie('Combos', Icons.fastfood),
-                    categorie('Boissons', Icons.local_drink),
-                    categorie('Desserts', Icons.cake),
-                  ],
+                SizedBox(
+                  width: 550,
+                  child: GridView.count(
+                    crossAxisCount: 2,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisSpacing: 15,
+                    mainAxisSpacing: 15,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const MenuPage(),
+                            ),
+                          );
+                        },
+                        child: categorie(
+                          'Menu',
+                          Icons.local_pizza,
+                        ),
+                      ),
+                      categorie('Combos', Icons.fastfood),
+                      categorie('Boissons', Icons.local_drink),
+                      categorie('Desserts', Icons.cake),
+                    ],
+                  ),
                 ),
               ],
             ),
