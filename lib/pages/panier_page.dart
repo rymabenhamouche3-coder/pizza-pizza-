@@ -20,6 +20,21 @@ class _PanierPageState extends State<PanierPage> {
     return total;
   }
 
+  void commander() {
+    setState(() {
+      widget.panier.clear();
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Votre commande a été enregistrée avec succès !',
+        ),
+        backgroundColor: Colors.green,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,6 +91,23 @@ class _PanierPageState extends State<PanierPage> {
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(double.infinity, 50),
+              ),
+              onPressed: widget.panier.isEmpty
+                  ? null
+                  : commander,
+              child: const Text(
+                'Commander',
+                style: TextStyle(fontSize: 18),
               ),
             ),
           ),
