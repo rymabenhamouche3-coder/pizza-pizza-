@@ -12,31 +12,74 @@ class AccueilPage extends StatelessWidget {
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.local_pizza,
-              size: 100,
-              color: Colors.orange,
+      body: Center(
+        child: SingleChildScrollView(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 600),
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                const Icon(
+                  Icons.local_pizza,
+                  size: 90,
+                  color: Colors.orange,
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Bienvenue chez Pizza Pizza',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Des pizzas fraîches, près de chez vous !',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 30),
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisSpacing: 15,
+                  mainAxisSpacing: 15,
+                  children: [
+                    categorie('Menu', Icons.local_pizza),
+                    categorie('Combos', Icons.fastfood),
+                    categorie('Boissons', Icons.local_drink),
+                    categorie('Desserts', Icons.cake),
+                  ],
+                ),
+              ],
             ),
-            SizedBox(height: 20),
-            Text(
-              'Bienvenue chez Pizza Pizza',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 10),
-            Text(
-              'Des pizzas fraîches, près de chez vous !',
-              textAlign: TextAlign.center,
-            ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget categorie(String titre, IconData icone) {
+    return Card(
+      color: Colors.orange.shade50,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            icone,
+            size: 45,
+            color: Colors.orange,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            titre,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }
