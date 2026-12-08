@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'panier_page.dart';
+import 'detail_page.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
@@ -78,6 +80,17 @@ class _MenuPageState extends State<MenuPage> {
       color: Colors.orange.shade50,
       margin: const EdgeInsets.only(bottom: 15),
       child: ListTile(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailPage(
+                nom: nom,
+                prix: prix,
+              ),
+            ),
+          );
+        },
         leading: const Icon(
           Icons.local_pizza,
           color: Colors.orange,
