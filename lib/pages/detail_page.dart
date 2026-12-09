@@ -1,13 +1,16 @@
+
 import 'package:flutter/material.dart';
 
 class DetailPage extends StatelessWidget {
   final String nom;
   final double prix;
+  final IconData icone;
 
   const DetailPage({
     super.key,
     required this.nom,
     required this.prix,
+    this.icone = Icons.local_pizza,
   });
 
   @override
@@ -23,20 +26,25 @@ class DetailPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.local_pizza,
+            Icon(
+              icone,
               size: 100,
               color: Colors.orange,
             ),
             const SizedBox(height: 20),
             Text(
               nom,
-              style: const TextStyle(fontSize: 24),
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 15),
             Text(
               '${prix.toStringAsFixed(2)} \$',
-              style: const TextStyle(fontSize: 20),
+              style: const TextStyle(
+                fontSize: 22,
+              ),
             ),
           ],
         ),
