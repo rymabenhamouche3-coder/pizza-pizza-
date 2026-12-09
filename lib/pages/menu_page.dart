@@ -13,7 +13,7 @@ class MenuPage extends StatefulWidget {
 }
 
 class _MenuPageState extends State<MenuPage> {
-  final PanierService panierService = PanierService();
+  final panierService = PanierService();
 
   final List<Produit> produits = [
     Produit(nom: 'Pizza pepperoni', prix: 12.99),
@@ -23,9 +23,7 @@ class _MenuPageState extends State<MenuPage> {
   ];
 
   void ajouterProduit(String nom, double prix) {
-    setState(() {
-      panierService.ajouterProduit(nom, prix);
-    });
+    panierService.ajouterProduit(nom, prix);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -100,7 +98,9 @@ class _MenuPageState extends State<MenuPage> {
           size: 40,
         ),
         title: Text(p.nom),
-        subtitle: Text('${p.prix.toStringAsFixed(2)} \$'),
+        subtitle: Text(
+          '${p.prix.toStringAsFixed(2)} \$',
+        ),
         trailing: IconButton(
           icon: const Icon(
             Icons.add_shopping_cart,
