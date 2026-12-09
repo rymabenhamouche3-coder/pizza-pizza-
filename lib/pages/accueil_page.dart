@@ -8,10 +8,19 @@ import '../services/panier_service.dart';
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
 
+  void ouvrirPanier(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PanierPage(
+          panier: PanierService().panier,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final panierService = PanierService();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('PIZZA PIZZA'),
@@ -23,20 +32,14 @@ class AccueilPage extends StatelessWidget {
             icon: const Icon(Icons.shopping_cart),
             tooltip: 'Mon panier',
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PanierPage(
-                    panier: panierService.panier,
-                  ),
-                ),
-              );
+              ouvrirPanier(context);
             },
           ),
         ],
       ),
       body: Center(
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               const Icon(
@@ -47,6 +50,7 @@ class AccueilPage extends StatelessWidget {
               const SizedBox(height: 20),
               const Text(
                 'Bienvenue chez Pizza Pizza',
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -55,6 +59,7 @@ class AccueilPage extends StatelessWidget {
               const SizedBox(height: 10),
               const Text(
                 'Des pizzas fraîches, près de chez vous !',
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 30),
               SizedBox(
@@ -62,7 +67,8 @@ class AccueilPage extends StatelessWidget {
                 child: GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics:
+                      const NeverScrollableScrollPhysics(),
                   crossAxisSpacing: 15,
                   mainAxisSpacing: 15,
                   children: [
@@ -127,14 +133,7 @@ class AccueilPage extends StatelessWidget {
                 icon: const Icon(Icons.shopping_cart),
                 label: const Text('Mon panier'),
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => PanierPage(
-                        panier: panierService.panier,
-                      ),
-                    ),
-                  );
+                  ouvrirPanier(context);
                 },
               ),
               const SizedBox(height: 20),
