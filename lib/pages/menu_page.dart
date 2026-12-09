@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../models/produit.dart';
+import '../services/panier_service.dart';
 import 'panier_page.dart';
 import 'detail_page.dart';
 
@@ -12,7 +13,7 @@ class MenuPage extends StatefulWidget {
 }
 
 class _MenuPageState extends State<MenuPage> {
-  final List<Map<String, dynamic>> panier = [];
+  final PanierService panierService = PanierService();
 
   final List<Produit> produits = [
     Produit(nom: 'Pizza pepperoni', prix: 12.99),
@@ -23,10 +24,7 @@ class _MenuPageState extends State<MenuPage> {
 
   void ajouterProduit(String nom, double prix) {
     setState(() {
-      panier.add({
-        'nom': nom,
-        'prix': prix,
-      });
+      panierService.ajouterProduit(nom, prix);
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -53,7 +51,7 @@ class _MenuPageState extends State<MenuPage> {
                 context,
                 MaterialPageRoute(
                   builder: (context) => PanierPage(
-                    panier: panier,
+                    panier: panierService.panier,
                   ),
                 ),
               );
