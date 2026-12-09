@@ -25,6 +25,63 @@ class _PanierPageState extends State<PanierPage> {
     return total;
   }
 
+  List<Map<String, dynamic>> regrouperProduits() {
+    final List<Map<String, dynamic>> produits = [];
+
+    for (final produit in widget.panier) {
+      final index = produits.indexWhere(
+        (p) =>
+            p['nom'] == produit['nom'] &&
+            p['prix'] == produit['prix'],
+      );
+
+      if (index == -1) {
+        produits.add({
+          'nom': produit['nom'],
+          'prix': produit['prix'],
+          'quantite': 1,
+        });
+      } else {
+        produits[index]['quantite']++;
+      }
+    }
+
+    return produits;
+  }
+
+  void augmenterQuantite(Map<String, dynamic> produit) {
+    setState(() {
+      widget.panier.add({
+        'nom': produit['nom'],
+        'prix': produit['prix'],
+      });
+    });
+  }
+
+  void diminuerQuantite(Map<String, dynamic> produit) {
+    final index = widget.panier.indexWhere(
+      (p) =>
+          p['nom'] == produit['nom'] &&
+          p['prix'] == produit['prix'],
+    );
+
+    if (index != -1) {
+      setState(() {
+        widget.panier.removeAt(index);
+      });
+    }
+  }
+
+  void supprimerProduit(Map<String, dynamic> produit) {
+    setState(() {
+      widget.panier.removeWhere(
+        (p) =>
+            p['nom'] == produit['nom'] &&
+            p['prix'] == produit['prix'],
+      );
+    });
+  }
+
   Future<void> commander() async {
     final confirmation = await Navigator.push<bool>(
       context,
@@ -55,6 +112,8 @@ class _PanierPageState extends State<PanierPage> {
 
   @override
   Widget build(BuildContext context) {
+    final produits = regrouperProduits();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mon panier'),
@@ -65,37 +124,84 @@ class _PanierPageState extends State<PanierPage> {
       body: Column(
         children: [
           Expanded(
-            child: widget.panier.isEmpty
+            child: produits.isEmpty
                 ? const Center(
                     child: Text('Votre panier est vide'),
                   )
                 : ListView.builder(
-                    itemCount: widget.panier.length,
+                    itemCount: produits.length,
                     itemBuilder: (context, index) {
-                      final produit = widget.panier[index];
+                      final produit = produits[index];
+                      final prix =
+                          (produit['prix'] as num).toDouble();
+                      final quantite =
+                          produit['quantite'] as int;
 
                       return Card(
                         color: Colors.orange.shade50,
                         margin: const EdgeInsets.all(10),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.shopping_bag,
-                            color: Colors.orange,
-                          ),
-                          title: Text(produit['nom']),
-                          subtitle: Text(
-                            '${(produit['prix'] as num).toStringAsFixed(2)} \$',
-                          ),
-                          trailing: IconButton(
-                            icon: const Icon(
-                              Icons.delete,
-                              color: Colors.red,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                widget.panier.removeAt(index);
-                              });
-                            },
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            children: [
+                              ListTile(
+                                leading: const Icon(
+                                  Icons.shopping_bag,
+                                  color: Colors.orange,
+                                ),
+                                title: Text(produit['nom']),
+                                subtitle: Text(
+                                  '${prix.toStringAsFixed(2)} \$ / unité',
+                                ),
+                                trailing: IconButton(
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    color: Colors.red,
+                                  ),
+                                  onPressed: () {
+                                    supprimerProduit(produit);
+                                  },
+                                ),
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.remove_circle,
+                                      color: Colors.orange,
+                                    ),
+                                    onPressed: () {
+                                      diminuerQuantite(produit);
+                                    },
+                                  ),
+                                  Text(
+                                    '$quantite',
+                                    style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.add_circle,
+                                      color: Colors.orange,
+                                    ),
+                                    onPressed: () {
+                                      augmenterQuantite(produit);
+                                    },
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Text(
+                                    '${(prix * quantite).toStringAsFixed(2)} \$',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       );
@@ -120,9 +226,8 @@ class _PanierPageState extends State<PanierPage> {
                 foregroundColor: Colors.white,
                 minimumSize: const Size(double.infinity, 50),
               ),
-              onPressed: widget.panier.isEmpty
-                  ? null
-                  : commander,
+              onPressed:
+                  widget.panier.isEmpty ? null : commander,
               child: const Text(
                 'Commander',
                 style: TextStyle(fontSize: 18),
