@@ -1,18 +1,39 @@
+
 import 'package:flutter/material.dart';
 import 'menu_page.dart';
 import 'categorie_page.dart';
+import 'panier_page.dart';
+import '../services/panier_service.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final panierService = PanierService();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('PIZZA PIZZA'),
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            tooltip: 'Mon panier',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => PanierPage(
+                    panier: panierService.panier,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -97,6 +118,26 @@ class AccueilPage extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 25),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Icons.shopping_cart),
+                label: const Text('Mon panier'),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PanierPage(
+                        panier: panierService.panier,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
