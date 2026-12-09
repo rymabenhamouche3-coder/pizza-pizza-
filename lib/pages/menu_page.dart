@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../models/produit.dart';
 import 'panier_page.dart';
 import 'detail_page.dart';
 
@@ -12,6 +13,13 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   final List<Map<String, dynamic>> panier = [];
+
+  final List<Produit> produits = [
+    Produit(nom: 'Pizza pepperoni', prix: 12.99),
+    Produit(nom: 'Pizza fromage', prix: 11.99),
+    Produit(nom: 'Pizza poulet BBQ', prix: 13.99),
+    Produit(nom: 'Pizza végétarienne', prix: 11.99),
+  ];
 
   void ajouterProduit(String nom, double prix) {
     setState(() {
@@ -66,16 +74,13 @@ class _MenuPageState extends State<MenuPage> {
             ),
           ),
           const SizedBox(height: 20),
-          produit('Pizza pepperoni', 12.99),
-          produit('Pizza fromage', 11.99),
-          produit('Pizza poulet BBQ', 13.99),
-          produit('Pizza végétarienne', 11.99),
+          ...produits.map((p) => produit(p)),
         ],
       ),
     );
   }
 
-  Widget produit(String nom, double prix) {
+  Widget produit(Produit p) {
     return Card(
       color: Colors.orange.shade50,
       margin: const EdgeInsets.only(bottom: 15),
@@ -85,8 +90,8 @@ class _MenuPageState extends State<MenuPage> {
             context,
             MaterialPageRoute(
               builder: (context) => DetailPage(
-                nom: nom,
-                prix: prix,
+                nom: p.nom,
+                prix: p.prix,
               ),
             ),
           );
@@ -96,15 +101,15 @@ class _MenuPageState extends State<MenuPage> {
           color: Colors.orange,
           size: 40,
         ),
-        title: Text(nom),
-        subtitle: Text('${prix.toStringAsFixed(2)} \$'),
+        title: Text(p.nom),
+        subtitle: Text('${p.prix.toStringAsFixed(2)} \$'),
         trailing: IconButton(
           icon: const Icon(
             Icons.add_shopping_cart,
             color: Colors.orange,
           ),
           onPressed: () {
-            ajouterProduit(nom, prix);
+            ajouterProduit(p.nom, p.prix);
           },
         ),
       ),
