@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../services/panier_service.dart';
 import 'panier_page.dart';
+import 'detail_page.dart';
 
 class CategoriePage extends StatelessWidget {
   final String titre;
@@ -64,6 +65,20 @@ class CategoriePage extends StatelessWidget {
             color: Colors.orange.shade50,
             margin: const EdgeInsets.all(10),
             child: ListTile(
+              onTap: prix == null
+                  ? null
+                  : () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DetailPage(
+                            nom: nom,
+                            prix: prix,
+                            icone: icone,
+                          ),
+                        ),
+                      );
+                    },
               leading: Icon(
                 icone,
                 color: Colors.orange,
