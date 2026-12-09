@@ -1,5 +1,13 @@
 
 class PanierService {
+  static final PanierService _instance = PanierService._interne();
+
+  factory PanierService() {
+    return _instance;
+  }
+
+  PanierService._interne();
+
   final List<Map<String, dynamic>> panier = [];
 
   void ajouterProduit(String nom, double prix) {
