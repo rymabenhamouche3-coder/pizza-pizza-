@@ -1,9 +1,14 @@
+
 import 'package:flutter/material.dart';
+import 'paiement_page.dart';
 
 class PanierPage extends StatefulWidget {
   final List<Map<String, dynamic>> panier;
 
-  const PanierPage({super.key, required this.panier});
+  const PanierPage({
+    super.key,
+    required this.panier,
+  });
 
   @override
   State<PanierPage> createState() => _PanierPageState();
@@ -13,26 +18,39 @@ class _PanierPageState extends State<PanierPage> {
   double calculerTotal() {
     double total = 0;
 
-    for (var produit in widget.panier) {
+    for (final produit in widget.panier) {
       total += (produit['prix'] as num).toDouble();
     }
 
     return total;
   }
 
-  void commander() {
-    setState(() {
-      widget.panier.clear();
-    });
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Votre commande a été enregistrée avec succès !',
+  Future<void> commander() async {
+    final confirmation = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PaiementPage(
+          panier: widget.panier,
         ),
-        backgroundColor: Colors.green,
       ),
     );
+
+    if (!mounted) return;
+
+    if (confirmation == true) {
+      setState(() {
+        widget.panier.clear();
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Votre commande a été enregistrée avec succès !',
+          ),
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
   }
 
   @override
@@ -61,12 +79,12 @@ class _PanierPageState extends State<PanierPage> {
                         margin: const EdgeInsets.all(10),
                         child: ListTile(
                           leading: const Icon(
-                            Icons.local_pizza,
+                            Icons.shopping_bag,
                             color: Colors.orange,
                           ),
                           title: Text(produit['nom']),
                           subtitle: Text(
-                            '${produit['prix']} \$',
+                            '${(produit['prix'] as num).toStringAsFixed(2)} \$',
                           ),
                           trailing: IconButton(
                             icon: const Icon(
