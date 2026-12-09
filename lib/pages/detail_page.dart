@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../services/panier_service.dart';
 
 class DetailPage extends StatelessWidget {
   final String nom;
@@ -15,6 +16,8 @@ class DetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final panierService = PanierService();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Détails'),
@@ -45,6 +48,25 @@ class DetailPage extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 22,
               ),
+            ),
+            const SizedBox(height: 30),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                foregroundColor: Colors.white,
+              ),
+              icon: const Icon(Icons.add_shopping_cart),
+              label: const Text('Ajouter au panier'),
+              onPressed: () {
+                panierService.ajouterProduit(nom, prix);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('$nom ajouté au panier'),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+              },
             ),
           ],
         ),
